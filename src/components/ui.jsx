@@ -25,10 +25,15 @@ export function Modal({ title, onClose, children, footer, wide }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
-    document.body.classList.add('no-scroll');
+    // Count open modals, so closing one (e.g. a form over the details) doesn't unlock the page.
+    const root = document.documentElement;
+    root.dataset.modals = String(Number(root.dataset.modals || 0) + 1);
+    root.classList.add('no-scroll');
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.classList.remove('no-scroll');
+      const left = Math.max(0, Number(root.dataset.modals || 1) - 1);
+      root.dataset.modals = String(left);
+      if (left === 0) root.classList.remove('no-scroll');
     };
   }, [onClose]);
 

@@ -28,16 +28,18 @@
   box-sizing: border-box;
 }
 
+/* Only <html> clips sideways overflow (no "floating" on phones). Putting overflow on <body>
+   too turns body into its own scroll box, and Android then can't scroll the page by touch. */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 html,
 body {
   margin: 0;
   max-width: 100%;
-  overflow-x: hidden; /* no sideways "floating" on phones */
 }
 
 body {
@@ -47,10 +49,10 @@ body {
   color: var(--text);
   background: var(--bg);
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: none;
 }
 
-body.no-scroll {
+/* While a full-screen form is open, the page behind it stays still. */
+html.no-scroll {
   overflow: hidden;
 }
 
